@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avatarian — a fan-made font for the Avatarian script</title>
+<style>
+  @font-face{font-family:'Avatarian';src:url(data:font/woff2;base64,AAAA) format('woff2');font-weight:400;font-style:normal;font-display:block;}
+  :root{
+    --bg:#0b0e14; --panel:#121826; --panel2:#0f1420; --line:#223047;
+    --text:#e9e7e1; --muted:#93a0b4; --dim:#8491a8;
+    --accent:#e6b45a; --accent2:#5fd0c0; --glyph:#f5f2ea;
+    --radius:14px; --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:
+      radial-gradient(1100px 500px at 70% -10%, #16203a 0%, transparent 60%),
+      radial-gradient(900px 500px at 0% 110%, #10202a 0%, transparent 55%),
+      var(--bg);
+    color:var(--text); font-family:var(--sans); line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .av{font-family:"Avatarian",var(--mono);}
+  a{color:var(--accent2); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 22px}
+  section{padding:56px 0; border-top:1px solid var(--line)}
+  /* translator-style two columns: inputs left, glyph tables right */
+  .layout{display:grid; grid-template-columns:minmax(330px,5fr) 7fr; gap:34px;
+    padding:36px 0 56px; border-top:1px solid var(--line)}
+  .layout section{padding:0; border-top:none}
+  /* the playground stays in view while the mapping table scrolls past */
+  @media(min-width:941px){#playground{position:sticky; top:16px; max-height:calc(100vh - 32px); overflow-y:auto}}
+  @media(max-width:940px){.layout{grid-template-columns:1fr}}
+  h2{font-size:1.5rem; margin:0 0 6px; letter-spacing:.2px}
+  h2 .no{color:var(--accent); font-family:var(--mono); font-size:.9rem; margin-right:10px}
+  .lede{color:var(--muted); margin:0 0 26px; max-width:60ch}
+
+  /* ---- hero ---- */
+  header.hero{padding:44px 22px 32px; display:grid; grid-template-columns:1fr 1.05fr;
+    gap:48px; align-items:center}
+  @media(max-width:820px){header.hero{grid-template-columns:1fr; padding:28px 22px 22px} .hero-example{display:none}}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.2rem); margin:0 0 10px; font-weight:650; letter-spacing:.5px}
+  .hero .sub{color:var(--muted); font-size:1.05rem; margin:0 0 26px; max-width:44ch}
+  .hero .ctas{display:flex; flex-wrap:wrap; gap:10px}
+  .hero .cta{padding:10px 20px; border-radius:999px; font-family:var(--mono); font-size:.9rem;
+    border:1px solid var(--accent); color:#1a1206; background:var(--accent)}
+  .hero .cta.ghost{background:transparent; color:var(--accent)}
+  .hero .cta:hover{text-decoration:none; filter:brightness(1.12)}
+  .hero-blocks{display:flex; gap:18px; justify-content:center}
+  .hblk{display:flex; flex-direction:column; align-items:center; gap:6px}
+  .hblk .g{font-size:clamp(3rem,6vw,4.2rem); color:var(--glyph); line-height:1.6;
+    text-shadow:0 0 26px rgba(230,180,90,.28)}
+  .hblk .slot{display:flex; align-items:baseline; gap:6px; font-family:var(--mono); font-size:.78rem}
+  .hblk .slot .lab{font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; color:var(--dim)}
+  .hblk .slot.top .s{color:var(--accent)}
+  .hblk .slot.bot .s{color:var(--accent2)}
+  .hblk .slot .ipa{color:var(--dim)}
+  .hero .demo-xappa{font-family:var(--mono); color:var(--dim); font-size:.9rem; letter-spacing:.06em;
+    text-align:center; margin-top:14px}
+  .credits{margin-top:22px; color:var(--dim); font-size:.8rem}
+
+  /* ---- playground ---- */
+  .panel{background:linear-gradient(180deg,var(--panel),var(--panel2));
+    border:1px solid var(--line); border-radius:var(--radius); padding:22px}
+  .pg-input{width:100%; background:#0a0e16; color:var(--text); border:1px solid var(--line);
+    border-radius:10px; padding:13px 15px; font-family:var(--mono); font-size:1.05rem; letter-spacing:.04em}
+  .pg-input:focus{outline:none; border-color:var(--accent)}
+  .inline-text{font-size:1.15rem; line-height:1.7; margin:0}
+  .inline-text .av{font-size:1.8em; line-height:1; vertical-align:middle}
+  .pg-row{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 4px}
+  .chip{background:#0a0e16; border:1px solid var(--line); color:var(--muted);
+    border-radius:999px; padding:6px 13px; font-family:var(--mono); font-size:.85rem; cursor:pointer}
+  .chip:hover{border-color:var(--accent); color:var(--text)}
+  .chip.on{background:var(--accent); color:#1a1206; border-color:var(--accent)}
+  .renders{display:grid; grid-template-columns:1fr; gap:16px; margin-top:18px}
+  .render-box{background:#0a0e16; border:1px solid var(--line); border-radius:10px; padding:16px; min-height:96px}
+  .render-box .label{font-family:var(--mono); font-size:.72rem; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--dim); margin-bottom:10px}
+  .avline{display:flex; flex-wrap:wrap; row-gap:2px}
+  .cell{display:inline-flex; flex-direction:column; align-items:center; margin:0 1px}
+  .cell .g{font-size:4.6rem; color:var(--glyph); line-height:1.1; min-width:.7em; text-align:center}
+  .cell.blk .g{line-height:1.55}  /* stacked block ~1.45em tall */
+  .flat-run{font-feature-settings:"liga" 0,"flat" 1}  /* single glyphs: standalone form (natural orientation), no pairing */
+  .cell .ipa{font-family:var(--mono); font-size:.72rem; color:var(--accent2); margin-top:2px;
+    min-height:1em; visibility:hidden}
+  .gloss-on .cell .ipa{visibility:visible}
+  .cell.sp{min-width:.5em}
+  .cell.mk .g{min-width:0}  /* marks keep the font's own spacing */
+
+  /* ---- mapping table ---- */
+  .search{width:100%; max-width:340px; background:#0a0e16; color:var(--text);
+    border:1px solid var(--line); border-radius:10px; padding:10px 13px; font-family:var(--mono); margin-bottom:22px}
+  .search:focus{outline:none; border-color:var(--accent)}
+  .mgroup{margin-bottom:26px}
+  .mgroup h3{font-size:.82rem; font-family:var(--mono); letter-spacing:.16em; text-transform:uppercase;
+    color:var(--accent); margin:0 0 12px}
+  .mgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px}
+  .mrow{display:flex; align-items:center; gap:12px; background:var(--panel); border:1px solid var(--line);
+    border-radius:10px; padding:10px 12px;
+    font:inherit; color:inherit; text-align:left; cursor:pointer; transition:border-color .12s}
+  .mrow:hover, .mrow:focus-visible{border-color:var(--accent2)}
+  .mrow .glyph{font-size:2.2rem; color:var(--glyph); width:1.4em; flex:none; display:flex; align-items:center; justify-content:center; line-height:1}
+  /* sound glyphs sit low in the font's tall line box (sized for marks) */
+  .mrow .glyph.sound{transform:translateY(-.21em)}
+  .mrow .glyph.vowel{transform:translateY(-.25em)}
+  .mrow .meta{display:flex; flex-direction:column; gap:5px; line-height:1.25; min-width:0}
+  .mrow .top{display:flex; gap:8px; align-items:baseline}
+  .mrow .key{font-family:var(--mono); font-size:.8rem; color:var(--accent)}
+  .mrow .ipa{font-size:.95rem; color:var(--text)}
+  .mrow .ex{font-size:.75rem; color:var(--dim)}
+  .mrow.hide{display:none}
+
+  /* ---- words ---- */
+  .wgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr)); gap:12px}
+  .wcard{display:flex; flex-direction:column; align-items:flex-start; gap:12px; background:var(--panel); border:1px solid var(--line);
+    border-radius:var(--radius); padding:18px 20px; cursor:pointer; transition:border-color .12s, transform .12s}
+  .wcard:hover{border-color:var(--accent2); transform:translateY(-2px)}
+  .wcard .rendered{font-size:3rem; color:var(--glyph); line-height:1.55}
+  .wcard .rendered .g{display:inline-block}
+  .wcard .rendered .wsp{display:inline-block; width:.5em}
+  .wcard .meta{min-width:0}
+  .wcard .name{font-size:1.05rem; font-weight:600}
+  .wcard .ipa{font-size:.9rem; color:var(--muted); margin-top:2px}
+  .wcard .xs{display:inline-block; margin-top:8px; font-family:var(--mono); font-size:.85rem; color:var(--accent);
+    background:#0a0e16; border:1px solid var(--line); border-radius:999px; padding:3px 11px}
+
+  /* ---- about ---- */
+  .about-grid{display:flex; gap:34px}
+  .about-col{display:flex; flex-direction:column; gap:28px; flex:1}
+  @media(max-width:720px){.about-grid{flex-direction:column}}
+  .about-grid h3{font-size:.95rem; margin:0 0 8px; color:var(--accent2)}
+  .about-grid p, .about-grid li{color:var(--muted); font-size:.9rem}
+  .about-grid code{font-family:var(--mono); background:#0a0e16; padding:1px 6px; border-radius:5px; font-size:.85rem}
+  footer.wrap{padding:34px 22px 60px; color:var(--dim); font-size:.8rem; text-align:center; border-top:1px solid var(--line)}
+  .toast{position:fixed; bottom:22px; left:50%; transform:translateX(-50%);
+    background:var(--accent); color:#1a1206; padding:9px 18px; border-radius:999px;
+    font-family:var(--mono); font-size:.85rem; opacity:0; transition:opacity .2s; pointer-events:none}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <div>
+    <h1>Avatarian</h1>
+    <p class="sub">An unofficial fan font for the script seen in <i>Avatar Aang: The Last Airbender</i> and <i>Avatar: Seven Havens</i>. Type sounds, and they form stacked blocks.</p>
+    <div class="ctas">
+      <a class="cta" href="#playground">Try it ↓</a>
+      <a class="cta ghost" href="https://github.com/Phygon/avatarian-font/releases">Download</a>
+      <a class="cta ghost" href="https://github.com/Phygon/avatarian-font">GitHub</a>
+    </div>
+  </div>
+  <div class="hero-example">
+    <div class="hero-blocks">
+      <div class="hblk">
+        <div class="slot top"><span class="lab">top</span><span class="s">k</span><span class="ipa">/k/</span></div>
+        <div class="g av">k@</div>
+        <div class="slot bot"><span class="lab">bottom</span><span class="s">@</span><span class="ipa">/ə/</span></div>
+      </div>
+      <div class="hblk">
+        <div class="slot top"><span class="lab">top</span><span class="s">t</span><span class="ipa">/t/</span></div>
+        <div class="g av">tA</div>
+        <div class="slot bot"><span class="lab">bottom</span><span class="s">A</span><span class="ipa">/ɑ/</span></div>
+      </div>
+      <div class="hblk">
+        <div class="slot top"><span class="lab">top</span><span class="s">r\</span><span class="ipa">/ɹ/</span></div>
+        <div class="g av">r\@</div>
+        <div class="slot bot"><span class="lab">bottom</span><span class="s">@</span><span class="ipa">/ə/</span></div>
+      </div>
+    </div>
+    <div class="demo-xappa">Katara · /k&nbsp;ə&nbsp; t&nbsp;ɑ&nbsp; ɹ&nbsp;ə/ · typed as <code>k@tAr\@</code></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div class="layout">
+  <div class="col-left">
+  <!-- PLAYGROUND -->
+  <section id="playground">
+    <h2><span class="no">01</span>Playground · Input</h2>
+    <p class="lede">Type in X-SAMPA or IPA. Sounds pair into blocks, top then bottom.</p>
+    <div class="panel">
+      <input class="pg-input" id="pgInput" value="k@tAr\@" spellcheck=false autocomplete=off>
+      <div class="pg-row" id="presets"></div>
+      <div class="pg-row">
+        <button class="chip" id="glossToggle">Show IPA</button>
+        <button class="chip" id="flatToggle">Unstacked</button>
+        <button class="chip" id="copyBtn">Copy typed text</button>
+      </div>
+      <div class="renders">
+        <div class="render-box" id="avBox">
+          <div class="label">Avatarian</div>
+          <div class="avline" id="avOut"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <div class="col-right">
+  <!-- MAPPING -->
+  <section id="mapping">
+    <h2><span class="no">02</span>Mapping · X-SAMPA + IPA</h2>
+    <p class="lede">Search by spelling, IPA or example word. Click a card to add it.</p>
+    <input class="search" id="search" placeholder="filter: spelling, IPA or example…" spellcheck=false>
+    <div id="mgroups"></div>
+  </section>
+
+  </div>
+</div>
+
+  <!-- WORDS -->
+  <section id="words">
+    <h2><span class="no">03</span>Example words</h2>
+    <p class="lede">Click a word to load it into the Playground.</p>
+    <div class="wgrid" id="wgrid"></div>
+  </section>
+
+  <!-- INLINE -->
+  <section id="inline">
+    <h2><span class="no">04</span>In a sentence</h2>
+    <p class="lede">To use Avatarian inside a sentence, put its spelling between curly braces { }. The rest of the sentence stays in regular text. The “Fire Lord Zuko” example is attested, from Zuko’s stamp.</p>
+    <div class="panel">
+      <input class="pg-input" id="inInput" value="Avatarian ({{v@~tAr\~i~@n}) is the script used for writing." spellcheck=false autocomplete=off aria-label="Sentence with {Avatarian}">
+      <div class="pg-row" id="inPresets"></div>
+      <div class="renders">
+        <div class="render-box">
+          <div class="label">Inline</div>
+          <p class="inline-text" id="inOut"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2><span class="no">05</span>About &amp; license</h2>
+    <div class="about-grid">
+      <div class="about-col">
+        <div>
+          <h3>What this is</h3>
+          <p>Avatarian is a fan-made font for the Avatarian writing system. It recognizes 39 sounds written in X-SAMPA or IPA and arranges them into blocks automatically.</p>
+        </div>
+        <div>
+          <h3>Credits &amp; license</h3>
+          <p>The glyph drawings are from the <a href="https://avatarian.techfilmer.com">Avatarian toolkit by TechFilmer</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and adapted here into a font. The font itself is licensed under CC BY 4.0 as well.</p>
+          <p>Neither license grants rights to the Avatar franchise or its trademarks — check franchise rights before commercial or merchandise use.</p>
+        </div>
+      </div>
+      <div class="about-col">
+        <div>
+          <h3>Install</h3>
+          <p>Download <a href="https://github.com/Phygon/avatarian-font/releases">Avatarian.otf</a> from the releases page and install it. On Linux, run <code>mkdir -p ~/.local/share/fonts &amp;&amp; cp Avatarian.otf ~/.local/share/fonts/ &amp;&amp; fc-cache -f</code>. On macOS or Windows, open the font file to install it. Then choose “Avatarian” in your app.</p>
+        </div>
+        <div>
+          <h3>Mapping</h3>
+          <p>66 spellings cover its 39 sounds; anything else is ignored. See the <a href="https://github.com/Phygon/avatarian-font#spelling">spelling tables</a> and the <a href="https://github.com/Phygon/avatarian-font/blob/master/docs/FONT.md">font model</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  Avatarian · X-SAMPA + IPA · unofficial fan project — not affiliated with or endorsed by the franchise's rights holders.<br>
+  Font: CC BY 4.0 · glyph drawings © TechFilmer (CC BY 4.0) · script system is franchise IP<br>
+  Source &amp; releases: <a href="https://github.com/Phygon/avatarian-font">github.com/Phygon/avatarian-font</a>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const INFO={p:["p","spy"],b:["b","boy"],t:["t","stay"],d:["d","day"],k:["k","sky"],g:["ɡ","go"],m:["m","me"],n:["n","no"],f:["f","free"],v:["v","vote"],s:["s","see"],z:["z","zoo"],h:["h","hat"],w:["w","west"],y:["j","yes"],j:["dʒ","jam"],r:["ɹ","right"],l:["l","let"],C:["tʃ","chair"],N:["ŋ","sing"],T:["θ","thin"],D:["ð","this"],S:["ʃ","she"],Z:["ʒ","vision"],a:["æ","cat"],A:["ɑ","father"],e:["e","face"],E:["ɛ","bed"],i:["i","fleece"],I:["ɪ","sit"],u:["u","goose"],U:["ʊ","foot"],o:["oʊ","goat"],O:["ɔ","thought"],V:["ʌ","cut"],W:["aʊ","mouth"],Y:["aɪ","price"],Q:["ɔɪ","choice"],"@":["ə","about"],"0":["0","zero"],"1":["1","one"],"2":["2","two"],"3":["3","three"],"4":["4","four"],"5":["5","five"],"6":["6","six"],"7":["7","seven"],"8":["8","eight"],"9":["9","nine"],".":[".","period"],",":[",","comma"],"?":["?","question mark"],"!":["!","exclamation mark"],"-":["-","hyphen"],":":[":","colon"],"'":["'","possessive"],"∅":["∅","short: beside a consonant"],"∅c":["∅","tall: beside a vowel"]};
+/*@@TABLES@@*/
+const GROUPS=[["Consonants","pbtdkgmnfvszhwyjrlCNTDSZ".split("")],["Vowels","aAeEiIuUoOVWYQ@".split("")],["Nulls",["∅","∅c"]],["Digits","0123456789".split("")],["Punctuation",".,?!-:'".split("")]];
+const PRESETS=[["Katara","k@tAr\\@"],["Toph","tAf"],["Zuko","zukoU"],["Aang","eN"],["Appa","ApA"],["Momo","moUmoU"]];
+const WORDS=[["Pavi and Nisha","p ʌ v i · æ n d ∅ · n ɪ ʃ ə","pVvi {nd~ nIS@"],["Ellora","ɛ ∅ l oʊ ɹ ə","E~loUr\\@"],["Baihu","b aɪ h u","baIhu"],["metalbending","m ɛ t ə l ∅ b ɛ n d ɪ ŋ","mEt@l~bEndIN"],["academy","ə ∅ k æ d ə m i","@~k{d@mi"],["students","s t u ∅ d ə n t s ∅","stu~d@nts~"],["hurry","h ə ɹ i","h@r\\i"]];
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+function glyphChar(k){return PUA[k]?String.fromCodePoint(PUA[k]):k;}
+function cpOf(k){return "U+"+(PUA[k]!=null?PUA[k]:k.codePointAt(0)).toString(16).toUpperCase().padStart(4,"0");}
+function spellOf(k){return SPELL[k]||k;}
+// the invisible U+02C8 keeps two sounds apart: "t"+"S" would read as "tS"
+function blockRun(it){return spellOf(it.top)+"\u02c8"+(it.bot===null?"∅":spellOf(it.bot));}
+// typed text + one more sound, without the two fusing into a longer spelling
+function append(v,t){return tokenize(v+t).length<tokenize(v).length+tokenize(t).length?v+"\u02c8"+t:v+t;}
+function tokenize(word){const out=[];let i=0;while(i<word.length){const ch=word[i];if(MARKS.has(ch)){out.push({mk:ch});i++;continue;}const rest=word.slice(i);const t=TOK.find(([sp])=>rest.startsWith(sp));if(t){out.push({k:t[1]});i+=t[0].length;}else{i+=1;}}return out;}
+function pairSounds(text){const items=[];for(const w of text.split(/([ \u00a0^])/)){if(w===" "||w==="\u00a0"||w==="^"){items.push({t:"sp"});continue;}if(!w.trim())continue;const toks=tokenize(w);let pend=[];const flush=()=>{let i=0;while(i<pend.length-1){items.push({t:"blk",top:pend[i],bot:pend[i+1]});i+=2;}if(i<pend.length){items.push({t:"blk",top:pend[i],bot:null});}pend=[];};for(const tk of toks){if(tk.mk){flush();items.push({t:"mk",c:tk.mk});}else pend.push(tk.k);}flush();}return items;}
+function pairedText(text){let s="";for(const it of pairSounds(text)){if(it.t==="sp"){s+=" ";continue;}if(it.t==="mk"){s+=it.c;continue;}s+=spellOf(it.top)+(it.bot===null?"∅":spellOf(it.bot));}return s;}
+function flatItems(text){const items=[];for(const w of text.split(/([ \u00a0])/)){if(w===" "||w==="\u00a0"){items.push({t:"sp"});continue;}if(!w.trim())continue;for(const tk of tokenize(w)){if(tk.mk){items.push({t:"mk",c:tk.mk});}else items.push({t:"snd",k:tk.k});}}return items;}
+function renderAv(text){const out=$("#avOut");out.innerHTML="";const flat=$("#flatToggle").classList.contains("on");const items=flat?flatItems(text):pairSounds(text);for(const it of items){if(it.t==="sp"){out.appendChild(el("span","cell sp"));continue;}if(it.t==="mk"){const cell=el("span","cell blk mk");cell.appendChild(el("span","g av",it.c));const mi=INFO[it.c];cell.appendChild(el("span","ipa",mi?mi[0]:it.c));out.appendChild(cell);continue;}if(it.t==="snd"){const cell=el("span","cell");cell.appendChild(el("span","g av flat-run",spellOf(it.k)));const si=INFO[it.k];cell.appendChild(el("span","ipa",si?"/"+si[0]+"/":it.k));out.appendChild(cell);continue;}const run=blockRun(it);const cell=el("span","cell blk");cell.appendChild(el("span","g av",run));const ti=INFO[it.top],bi=it.bot?INFO[it.bot]:null;const ipa=(ti?ti[0]:"")+" "+(it.bot===null?"∅":(bi?bi[0]:""));cell.appendChild(el("span","ipa","/"+ipa+"/"));out.appendChild(cell);}}
+function markPresets(text){document.querySelectorAll("#presets .chip").forEach(c=>c.classList.toggle("on",c.dataset.val===text));}
+function setPlayground(text){$("#pgInput").value=text;renderAv(text);markPresets(text);}
+(function initPlayground(){
+  const pr=$("#presets");
+  PRESETS.forEach(([name,val])=>{const b=el("button","chip",name);b.dataset.val=val;b.onclick=()=>setPlayground(val);pr.appendChild(b);});
+  $("#pgInput").addEventListener("input",e=>{renderAv(e.target.value);markPresets(e.target.value);});
+  $("#glossToggle").onclick=e=>{$("#avBox").classList.toggle("gloss-on");e.target.classList.toggle("on");};
+  $("#flatToggle").onclick=e=>{e.target.classList.toggle("on");renderAv($("#pgInput").value);};
+  $("#copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText($("#pgInput").value);toast("Input copied");}catch{toast("Copy failed");}};
+  setPlayground("k@tAr\\@");
+  if(location.hash.startsWith("#pg=")){let h=location.hash.slice(4);try{h=decodeURIComponent(h);}catch{}setPlayground(h);}
+  if(location.hash.startsWith("#flat=1")){$("#flatToggle").classList.add("on");renderAv($("#pgInput").value);}
+})();
+const IN_PRESETS=[["Avatarian","Avatarian ({{v@~tAr\\~i~@n}) is the script used for writing."],["Fire Lord Zuko","By royal decree of {faI@r\\} {lOr\\d} {zukoU}."]];
+function renderInline(text){const out=$("#inOut");out.innerHTML="";const parts=text.split(/\{([^}]*)\}/);parts.forEach((p,i)=>{if(i%2===1){if(p)out.appendChild(el("span","av",p.replace(/θ/g,"T")));}else if(p)out.appendChild(document.createTextNode(p));});}
+(function initInline(){
+  const pr=$("#inPresets");
+  IN_PRESETS.forEach(([name,val])=>{const b=el("button","chip",name);b.dataset.val=val;b.onclick=()=>{$("#inInput").value=val;renderInline(val);};pr.appendChild(b);});
+  $("#inInput").addEventListener("input",e=>renderInline(e.target.value));
+  renderInline($("#inInput").value);
+})();
+(function buildMapping(){
+  const host=$("#mgroups");
+  GROUPS.forEach(([title,keys])=>{
+    const g=el("div","mgroup");g.appendChild(el("h3",null,title));
+    const grid=el("div","mgrid");
+    keys.forEach(k=>{
+      const info=INFO[k]||["",""];
+      const typed=title==="Nulls"?"~":spellOf(k);
+      const row=el("button","mrow");
+      row.type="button";row.title="Add to playground · "+cpOf(k);
+      row.onclick=()=>{setPlayground(append($("#pgInput").value,typed));toast(typed+" added");};
+      row.dataset.search=(k+" "+spellOf(k)+" "+info[0]+" "+info[1]+(title==="Nulls"?" ~ null empty":"")).toLowerCase();
+      const kind=title==="Vowels"?" vowel":PUA[k]?" sound":"";
+      const solo=title==="Consonants"||title==="Vowels";
+      row.appendChild(el("span","glyph av"+kind+(solo?" flat-run":""),solo?spellOf(k):glyphChar(k)));
+      const meta=el("span","meta");
+      const top=el("span","top");
+      top.appendChild(el("span","key",typed));
+      top.appendChild(el("span","ipa",k in SPELL?"/"+info[0]+"/":info[0]));
+      meta.appendChild(top);
+      meta.appendChild(el("span","ex",info[1]));
+      row.appendChild(meta);grid.appendChild(row);
+    });
+    g.appendChild(grid);host.appendChild(g);
+  });
+  $("#search").addEventListener("input",e=>{
+    const q=e.target.value.trim().toLowerCase();
+    document.querySelectorAll(".mrow").forEach(r=>r.classList.toggle("hide",q&&!r.dataset.search.includes(q)));
+    document.querySelectorAll(".mgroup").forEach(g=>g.hidden=!g.querySelector(".mrow:not(.hide)"));
+  });
+})();
+(function buildWords(){
+  const host=$("#wgrid");
+  WORDS.forEach(([name,ipa,xs])=>{
+    const card=el("div","wcard");
+    const r=el("div","rendered av");
+    for(const it of pairSounds(xs)){
+      if(it.t==="sp"){r.appendChild(el("span","wsp"));continue;}
+      if(it.t==="mk"){r.appendChild(el("span","g",it.c));continue;}
+      r.appendChild(el("span","g",blockRun(it)));
+    }
+    card.appendChild(r);
+    const meta=el("div","meta");
+    meta.appendChild(el("div","name",name));
+    meta.appendChild(el("div","ipa","/"+ipa+"/"));
+    meta.appendChild(el("span","xs",xs));
+    card.appendChild(meta);
+    card.title="Load into playground";
+    card.onclick=()=>{$("#pgInput").value=xs;setPlayground(xs);$(".layout").scrollIntoView({behavior:"smooth"});toast(name+" loaded into playground");};
+    host.appendChild(card);
+  });
+})();
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),1400);}
+</script>
+</body>
+</html>

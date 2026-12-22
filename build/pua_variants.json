@@ -1,0 +1,17 @@
+{
+  "top_l_cc": "U+E087",
+  "top_r_cc": "U+E088",
+  "top_w_cc": "U+E089",
+  "top_y_cc": "U+E08A",
+  "top_s_cc": "U+E08B",
+  "l_cc": "U+E100",
+  "r_cc": "U+E101",
+  "w_cc": "U+E102",
+  "y_cc": "U+E103",
+  "s_cc": "U+E104",
+  "z_dropR": "U+E105",
+  "z_dropL": "U+E106",
+  "z_shift": "U+E107",
+  "z_dropBoth": "U+E108",
+  "k_low": "U+E109"
+}

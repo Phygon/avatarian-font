@@ -1,0 +1,35 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - run: python build_full_set.py
+        env:
+          AVATARIAN_VERSION: ${{ github.ref_name }}
+
+      - uses: softprops/action-gh-release@v3
+        with:
+          files: |
+            build/Avatarian.otf
+            build/Avatarian.woff2
+          body: |
+            Install `Avatarian.otf` on your computer, or use `Avatarian.woff2` on a website.
+            The font is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); see the README for the credit line.
+          generate_release_notes: true

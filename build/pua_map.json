@@ -1,0 +1,282 @@
+{
+  "p": {
+    "pua": "U+E020",
+    "codepoint": 57376,
+    "ipa": "p"
+  },
+  "b": {
+    "pua": "U+E021",
+    "codepoint": 57377,
+    "ipa": "b"
+  },
+  "t": {
+    "pua": "U+E022",
+    "codepoint": 57378,
+    "ipa": "t"
+  },
+  "d": {
+    "pua": "U+E023",
+    "codepoint": 57379,
+    "ipa": "d"
+  },
+  "k": {
+    "pua": "U+E024",
+    "codepoint": 57380,
+    "ipa": "k"
+  },
+  "g": {
+    "pua": "U+E025",
+    "codepoint": 57381,
+    "ipa": "g"
+  },
+  "m": {
+    "pua": "U+E026",
+    "codepoint": 57382,
+    "ipa": "m"
+  },
+  "n": {
+    "pua": "U+E027",
+    "codepoint": 57383,
+    "ipa": "n"
+  },
+  "f": {
+    "pua": "U+E028",
+    "codepoint": 57384,
+    "ipa": "f"
+  },
+  "v": {
+    "pua": "U+E029",
+    "codepoint": 57385,
+    "ipa": "v"
+  },
+  "s": {
+    "pua": "U+E02A",
+    "codepoint": 57386,
+    "ipa": "s"
+  },
+  "z": {
+    "pua": "U+E02B",
+    "codepoint": 57387,
+    "ipa": "z"
+  },
+  "h": {
+    "pua": "U+E02C",
+    "codepoint": 57388,
+    "ipa": "h"
+  },
+  "w": {
+    "pua": "U+E02D",
+    "codepoint": 57389,
+    "ipa": "w"
+  },
+  "y": {
+    "pua": "U+E02E",
+    "codepoint": 57390,
+    "ipa": "j"
+  },
+  "j": {
+    "pua": "U+E02F",
+    "codepoint": 57391,
+    "ipa": "d\u0292"
+  },
+  "r": {
+    "pua": "U+E030",
+    "codepoint": 57392,
+    "ipa": "\u0279"
+  },
+  "l": {
+    "pua": "U+E031",
+    "codepoint": 57393,
+    "ipa": "l"
+  },
+  "C": {
+    "pua": "U+E032",
+    "codepoint": 57394,
+    "ipa": "t\u0283"
+  },
+  "N": {
+    "pua": "U+E033",
+    "codepoint": 57395,
+    "ipa": "\u014b"
+  },
+  "T": {
+    "pua": "U+E034",
+    "codepoint": 57396,
+    "ipa": "\u03b8"
+  },
+  "D": {
+    "pua": "U+E035",
+    "codepoint": 57397,
+    "ipa": "\u00f0"
+  },
+  "S": {
+    "pua": "U+E036",
+    "codepoint": 57398,
+    "ipa": "\u0283"
+  },
+  "Z": {
+    "pua": "U+E037",
+    "codepoint": 57399,
+    "ipa": "\u0292"
+  },
+  "a": {
+    "pua": "U+E038",
+    "codepoint": 57400,
+    "ipa": "\u00e6"
+  },
+  "A": {
+    "pua": "U+E039",
+    "codepoint": 57401,
+    "ipa": "\u0251"
+  },
+  "e": {
+    "pua": "U+E03A",
+    "codepoint": 57402,
+    "ipa": "e"
+  },
+  "E": {
+    "pua": "U+E03B",
+    "codepoint": 57403,
+    "ipa": "\u025b"
+  },
+  "i": {
+    "pua": "U+E03C",
+    "codepoint": 57404,
+    "ipa": "i"
+  },
+  "I": {
+    "pua": "U+E03D",
+    "codepoint": 57405,
+    "ipa": "\u026a"
+  },
+  "u": {
+    "pua": "U+E03E",
+    "codepoint": 57406,
+    "ipa": "u"
+  },
+  "U": {
+    "pua": "U+E03F",
+    "codepoint": 57407,
+    "ipa": "\u028a"
+  },
+  "o": {
+    "pua": "U+E040",
+    "codepoint": 57408,
+    "ipa": "o\u028a"
+  },
+  "O": {
+    "pua": "U+E041",
+    "codepoint": 57409,
+    "ipa": "\u0254"
+  },
+  "V": {
+    "pua": "U+E042",
+    "codepoint": 57410,
+    "ipa": "\u028c"
+  },
+  "W": {
+    "pua": "U+E043",
+    "codepoint": 57411,
+    "ipa": "a\u028a"
+  },
+  "Y": {
+    "pua": "U+E044",
+    "codepoint": 57412,
+    "ipa": "a\u026a"
+  },
+  "Q": {
+    "pua": "U+E045",
+    "codepoint": 57413,
+    "ipa": "\u0254\u026a"
+  },
+  "@": {
+    "pua": "U+E046",
+    "codepoint": 57414,
+    "ipa": "\u0259"
+  },
+  "0": {
+    "pua": "U+E047",
+    "codepoint": 57415,
+    "ipa": "0"
+  },
+  "1": {
+    "pua": "U+E048",
+    "codepoint": 57416,
+    "ipa": "1"
+  },
+  "2": {
+    "pua": "U+E049",
+    "codepoint": 57417,
+    "ipa": "2"
+  },
+  "3": {
+    "pua": "U+E04A",
+    "codepoint": 57418,
+    "ipa": "3"
+  },
+  "4": {
+    "pua": "U+E04B",
+    "codepoint": 57419,
+    "ipa": "4"
+  },
+  "5": {
+    "pua": "U+E04C",
+    "codepoint": 57420,
+    "ipa": "5"
+  },
+  "6": {
+    "pua": "U+E04D",
+    "codepoint": 57421,
+    "ipa": "6"
+  },
+  "7": {
+    "pua": "U+E04E",
+    "codepoint": 57422,
+    "ipa": "7"
+  },
+  "8": {
+    "pua": "U+E04F",
+    "codepoint": 57423,
+    "ipa": "8"
+  },
+  "9": {
+    "pua": "U+E050",
+    "codepoint": 57424,
+    "ipa": "9"
+  },
+  ".": {
+    "pua": "U+E051",
+    "codepoint": 57425,
+    "ipa": "."
+  },
+  ",": {
+    "pua": "U+E052",
+    "codepoint": 57426,
+    "ipa": ","
+  },
+  "?": {
+    "pua": "U+E053",
+    "codepoint": 57427,
+    "ipa": "?"
+  },
+  "!": {
+    "pua": "U+E054",
+    "codepoint": 57428,
+    "ipa": "!"
+  },
+  "-": {
+    "pua": "U+E055",
+    "codepoint": 57429,
+    "ipa": "--"
+  },
+  ":": {
+    "pua": "U+E056",
+    "codepoint": 57430,
+    "ipa": ":"
+  },
+  "'": {
+    "pua": "U+E057",
+    "codepoint": 57431,
+    "ipa": "'"
+  }
+}

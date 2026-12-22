@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+build/Avatarian.otf
+build/Avatarian.woff2
+docs/index.html
+build/render_actual.png
+build/render_diff.png

@@ -1,0 +1,345 @@
+{
+  "p": {
+    "file": "p.svg",
+    "status": "drawn",
+    "type": "consonant"
+  },
+  "b": {
+    "file": "b.svg",
+    "status": "drawn",
+    "type": "consonant"
+  },
+  "t": {
+    "file": "t.svg",
+    "status": "drawn",
+    "type": "consonant"
+  },
+  "d": {
+    "file": "d.svg",
+    "status": "drawn",
+    "type": "consonant"
+  },
+  "k": {
+    "file": "k.svg",
+    "status": "drawn",
+    "type": "consonant",
+    "variants": {
+      "low": "k_alt_low.svg"
+    }
+  },
+  "g": {
+    "file": "g.svg",
+    "status": "drawn",
+    "type": "consonant"
+  },
+  "m": {
+    "file": "m.svg",
+    "status": "drawn",
+    "type": "consonant"
+  },
+  "n": {
+    "file": "n.svg",
+    "status": "drawn",
+    "type": "consonant"
+  },
+  "ŋ": {
+    "file": "ng.svg",
+    "status": "drawn",
+    "type": "consonant"
+  },
+  "tʃ": {
+    "file": "ch.svg",
+    "status": "drawn",
+    "type": "consonant",
+    "note": "from source material outside the key chart"
+  },
+  "dʒ": {
+    "file": "j_dz.svg",
+    "status": "drawn",
+    "type": "consonant",
+    "note": "from source material outside the key chart"
+  },
+  "f": {
+    "file": "f.svg",
+    "status": "drawn",
+    "type": "consonant"
+  },
+  "v": {
+    "file": "v.svg",
+    "status": "drawn",
+    "type": "consonant"
+  },
+  "θ": {
+    "file": "th.svg",
+    "status": "drawn",
+    "type": "consonant"
+  },
+  "ð": {
+    "file": "dh.svg",
+    "status": "drawn",
+    "type": "consonant"
+  },
+  "s": {
+    "file": "s.svg",
+    "status": "drawn",
+    "type": "consonant"
+  },
+  "z": {
+    "file": "z.svg",
+    "status": "drawn",
+    "type": "consonant"
+  },
+  "ʃ": {
+    "file": "sh.svg",
+    "status": "drawn",
+    "type": "consonant",
+    "note": "from source material outside the key chart"
+  },
+  "ʒ": {
+    "file": "zh.svg",
+    "status": "drawn",
+    "type": "consonant",
+    "note": "from source material outside the key chart"
+  },
+  "h": {
+    "file": "h.svg",
+    "status": "drawn",
+    "type": "consonant"
+  },
+  "w": {
+    "file": "w.svg",
+    "status": "drawn",
+    "type": "consonant",
+    "variants": {
+      "cluster": "w_cluster.svg"
+    }
+  },
+  "j": {
+    "file": "y.svg",
+    "status": "drawn",
+    "type": "consonant",
+    "variants": {
+      "cluster": "y_cluster.svg"
+    }
+  },
+  "ɹ": {
+    "file": "r.svg",
+    "status": "drawn",
+    "type": "consonant",
+    "variants": {
+      "cluster": "r_cluster.svg"
+    }
+  },
+  "l": {
+    "file": "l.svg",
+    "status": "drawn",
+    "type": "consonant",
+    "variants": {
+      "cluster": "l_cluster.svg"
+    }
+  },
+  "i": {
+    "file": "i.svg",
+    "status": "drawn",
+    "type": "vowel",
+    "flat": "i_flat.svg"
+  },
+  "ɪ": {
+    "file": "ih.svg",
+    "status": "drawn",
+    "type": "vowel",
+    "flat": "ih_flat.svg",
+    "flips": true,
+    "rows": 4
+  },
+  "e": {
+    "file": "ei.svg",
+    "status": "drawn",
+    "type": "vowel",
+    "flat": "ei_flat.svg",
+    "flips": true,
+    "rows": 4
+  },
+  "ɛ": {
+    "file": "eh.svg",
+    "status": "drawn",
+    "type": "vowel",
+    "flat": "eh_flat.svg"
+  },
+  "æ": {
+    "file": "ae.svg",
+    "status": "drawn",
+    "type": "vowel",
+    "flat": "ae_flat.svg",
+    "flips": true
+  },
+  "ʌ": {
+    "file": "uh.svg",
+    "status": "drawn",
+    "type": "vowel",
+    "flat": "uh_flat.svg"
+  },
+  "ə": {
+    "file": "schwa.svg",
+    "status": "drawn",
+    "type": "vowel",
+    "flat": "schwa_flat.svg",
+    "flips": true
+  },
+  "u": {
+    "file": "uu.svg",
+    "status": "drawn",
+    "type": "vowel",
+    "flat": "uu_flat.svg",
+    "rows": 4
+  },
+  "ʊ": {
+    "file": "oo.svg",
+    "status": "drawn",
+    "type": "vowel",
+    "note": "from source material outside the key chart",
+    "flat": "oo_flat.svg",
+    "rows": 4
+  },
+  "oʊ": {
+    "file": "ow.svg",
+    "status": "drawn",
+    "type": "vowel",
+    "flat": "ow_flat.svg"
+  },
+  "ɔ": {
+    "file": "aw.svg",
+    "status": "drawn",
+    "type": "vowel",
+    "note": "from source material outside the key chart",
+    "flat": "aw_flat.svg"
+  },
+  "ɑ": {
+    "file": "ah.svg",
+    "status": "drawn",
+    "type": "vowel",
+    "note": "from source material outside the key chart",
+    "flat": "ah_flat.svg",
+    "flips": true,
+    "rows": 4
+  },
+  "aɪ": {
+    "file": "ai.svg",
+    "status": "drawn",
+    "type": "vowel",
+    "flat": "ai_flat.svg",
+    "flips": true
+  },
+  "aʊ": {
+    "file": "au.svg",
+    "status": "drawn",
+    "type": "vowel",
+    "flat": "au_flat.svg",
+    "rows": 4
+  },
+  "ɔɪ": {
+    "file": "oi.svg",
+    "status": "drawn",
+    "type": "vowel",
+    "note": "from source material outside the key chart",
+    "flat": "oi_flat.svg",
+    "flips": true,
+    "rows": 4
+  },
+  "∅": {
+    "file": "null_v.svg",
+    "status": "drawn",
+    "type": "null",
+    "flat": "null_v_flat.svg"
+  },
+  "∅c": {
+    "file": "null_c.svg",
+    "status": "drawn",
+    "type": "null_consonant"
+  },
+  ".": {
+    "file": "period.svg",
+    "status": "drawn",
+    "type": "mark_full"
+  },
+  ":": {
+    "file": "colon.svg",
+    "status": "drawn",
+    "type": "mark_full"
+  },
+  ",": {
+    "file": "comma.svg",
+    "status": "drawn",
+    "type": "mark_full"
+  },
+  "?": {
+    "file": "question.svg",
+    "status": "drawn",
+    "type": "mark_full"
+  },
+  "!": {
+    "file": "exclamation.svg",
+    "status": "drawn",
+    "type": "mark_full"
+  },
+  "--": {
+    "file": "hyphen.svg",
+    "status": "drawn",
+    "type": "mark_full"
+  },
+  "0": {
+    "file": "zero.svg",
+    "status": "drawn",
+    "type": "mark_full"
+  },
+  "1": {
+    "file": "one.svg",
+    "status": "drawn",
+    "type": "mark_full"
+  },
+  "2": {
+    "file": "two.svg",
+    "status": "drawn",
+    "type": "mark_full"
+  },
+  "3": {
+    "file": "three.svg",
+    "status": "drawn",
+    "type": "mark_full"
+  },
+  "4": {
+    "file": "four.svg",
+    "status": "drawn",
+    "type": "mark_full"
+  },
+  "5": {
+    "file": "five.svg",
+    "status": "drawn",
+    "type": "mark_full"
+  },
+  "6": {
+    "file": "six.svg",
+    "status": "drawn",
+    "type": "mark_full"
+  },
+  "7": {
+    "file": "seven.svg",
+    "status": "drawn",
+    "type": "mark_full"
+  },
+  "8": {
+    "file": "eight.svg",
+    "status": "drawn",
+    "type": "mark_full"
+  },
+  "9": {
+    "file": "nine.svg",
+    "status": "drawn",
+    "type": "mark_full"
+  },
+  "'s": {
+    "file": "possessive.svg",
+    "status": "drawn",
+    "type": "mark_full"
+  }
+}
